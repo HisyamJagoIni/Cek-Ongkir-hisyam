@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asteria Ekspres</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pembuka div tidak langsung ditutup -->
+    <div class="kotak-ongkir">
+        <h1>Cek Tarif Pengiriman</h1>
+        <p>Pilih wilayah tujuan pengiriman paket</p>
+
+        <select id="tujuan">
+            <option value="dalam_kota">Dalam Kota (Yogyakarta)</option>
+            <option value="luar_kota">Luar Kota (Pulau Jawa)</option>
+            <option value="luar_pulau">Luar Pulau Jawa</option>
+            <option value="luar_bumi">Luar Bumi</option>
+        </select>
+        <br><br>
+        
+        <button onclick="cekOngkir()">
+            Cek Tarif
+        </button>
+
+        <h2 id="hasilOngkir">
+            Silahkan pilih tujuan pengiriman
+        </h2>
+    </div>
+
+    <script>
+        function cekOngkir() {
+            let wilayah = document.getElementById("tujuan").value;
+            let infoTarif = "";
+
+            // Menggunakan underscore sesuai value HTML & tanda == untuk perbandingan
+            if (wilayah == "dalam_kota") {
+                infoTarif = "Tarif: Rp 10.000 (Estimasi 1 hari)";
+            } else if (wilayah == "luar_kota") {
+                infoTarif = "Tarif: Rp 20.000 (Estimasi 2-3 hari)";
+            } else if (wilayah == "luar_pulau") {
+                infoTarif = "Tarif: Rp 45.000 (Estimasi 2-3 hari)";
+            } else if (wilayah == "luar_bumi") {
+                infoTarif = "Tarif: Rp 100.000.000 (Estimasi 1 bulan)";
+            }
+
+            document.getElementById("hasilOngkir").innerText = infoTarif;
+        }
+    </script>
+</body>
+</html>
